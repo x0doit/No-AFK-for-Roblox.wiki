@@ -14,7 +14,7 @@ Open the macro page from **General** → **Macros** → **open**, or with tray *
 
 The window gets its old size and position back, and the macro is saved at once and shows up in the list. If the name is taken, a number is added to it.
 
-> Saving a new macro, or importing one, switches **Action** to **Macros Only**. If W/S or another key action should keep running next to your macro, set **Action** back on the **General** page.
+> Saving or importing a macro doesn't change **Action**. With a key action such as **W/S**, macros with the AFK trigger run after the keys; choose **Macros Only** if only the macro should run.
 
 What gets recorded:
 

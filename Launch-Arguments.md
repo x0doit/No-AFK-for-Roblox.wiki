@@ -7,7 +7,7 @@
 - Write flags after the program path, separated by spaces: `NoAFK.exe --tray --start-afk`. In a shortcut, add them at the end of the "Target" field in its properties, after the closing quote of the path.
 - Switches take an optional `on` or `off`, in lower case. A switch on its own means `on`, so `--auto-reconnect` is the same as `--auto-reconnect on`.
 - Flags are read from left to right, and a later flag wins over an earlier one.
-- An unknown word or an out-of-range number is ignored, and the setting stays as it was. Only `--set-interval` (above 86400) and `--reconnect-interval` are cut to their limits instead.
+- An unknown word or an out-of-range number is ignored, and the setting stays as it was. Only `--set-interval` (above 1200) and `--reconnect-interval` are cut to their limits instead.
 - Settings changed by flags are saved like changes made in the interface: the next time No AFK saves its settings (when you change something or exit normally), they're kept for later launches. Flags marked "this launch" affect only the current run.
 - Flags only work in the first running copy. If No AFK is already running, a new copy brings up the running one's window, shows "No AFK is already running" and exits without applying anything. Close it from the tray first, or add `--force`. `--help` works in any case.
 - `--help` or `-?` prints the full list into the console you started it from, in the interface language. Run it from Command Prompt or PowerShell; from a shortcut the console closes immediately.
@@ -33,8 +33,8 @@
 
 | Flag | Value | What it does |
 |---|---|---|
-| `--start-afk` | | Start Anti-AFK right after launch. This also switches **Auto-start Anti-AFK** off, and that is saved. |
-| `--set-interval` | seconds | **Interval**. Accepts 1–86400; larger numbers become 86400. The interface stops at 1200: Roblox disconnects after 20 minutes without input, so stay below that. |
+| `--start-afk` | | Start Anti-AFK right after launch. If Roblox isn't open yet, No AFK waits up to two minutes for the game window. |
+| `--set-interval` | seconds | **Interval**, 1–1200 as in the interface; larger numbers become 1200. Roblox disconnects after 20 minutes without input, so stay below that. |
 | `--set-action` | `space`, `ws`, `zoom`, `random` | **Action**. **Macros Only** can't be chosen with a flag. |
 | `--user-safe` | `off`, `legacy`, `beta` | **User-Safe Mode**. |
 | `--action-preset` | `default`, `safe`, `custom` | **Action Preset**. `default` sets 55 / 25 / 55 ms and 3 repeats, `safe` sets 100 / 50 / 100 ms and 5 repeats, `custom` keeps the current values. |
@@ -55,7 +55,7 @@ If you combine them, put `--action-preset` before the delay flags: a preset that
 | `--skip-active` | `on` / `off` | **Skip active**. |
 | `--auto-reconnect` | `on` / `off` | **Auto-Reconnect**. |
 | `--reconnect-interval` | seconds | **Reconnect Interval**, 0 = only with the main cycle. Cut to 0–86400. |
-| `--bloxstrap-integration` | `on` / `off` | Launcher mode, see the section about this flag below. |
+| `--bloxstrap-integration` | `on` / `off` or none | `on` adds No AFK to the launcher and `off` removes it, like the switch in the app. Without a value it starts in launcher mode, see the section about this flag below. |
 
 ## Windows and multi-instance
 
@@ -91,7 +91,7 @@ If you combine them, put `--action-preset` before the delay flags: a preset that
 | Flag | Value | What it does |
 |---|---|---|
 | `--custom-process-search` | `on` / `off` | **Custom Process Search**, without the warning the interface shows. |
-| `--custom-process-names` | list | Names separated by `;`, in quotes: `"mygame.exe;My Game"`. Use `;` even though `--help` calls the list comma-separated. |
+| `--custom-process-names` | list | Names separated by `;` or `,`, in quotes: `"mygame.exe;My Game"`. Commas are saved as `;`, so enter a title part that contains a comma in the app instead. |
 | `--custom-process-exclude-builtin` | `on` / `off` | **Exclude Built-in Names**. |
 
 How names are matched is explained in [Integrations](Integrations).
@@ -139,13 +139,13 @@ These run once, right after start-up. They imply `--tray` and `--no-splash`, and
 | `--ram-clean-now` | | Clean Roblox RAM once. |
 | `--reconnect-manual-check` | | Check every window for a disconnect once. Needs **Auto-Reconnect** on. |
 | `--screen-saver` | `on` / `off` | Start the screen saver (`off` stops it if it's running). |
-| `--screen-saver-always-show-exit` | `on` / `off` | **Always show Exit** for the screen saver, saved right away. |
+| `--screen-saver-always-show-exit` | `on` / `off` | **Always show text** for the screen saver (the bouncing text doesn't fade), saved right away. |
 
-The two screen saver flags are only processed when the same command line also contains another command from this table, for example `--ram-clean-now --screen-saver`.
+The two screen saver flags also work on their own. Unlike the other commands in this table, they don't imply `--tray`, so add it if the main window shouldn't open: `--tray --screen-saver`.
 
 ## About `--bloxstrap-integration`
 
-Bloxstrap, Fishstrap and Voidstrap start No AFK with this flag when the integration is on. In this mode No AFK starts in the tray with no splash screen, turns on **Disable Tray Notifications** and starts Anti-AFK at once, which also switches Auto-start off as with `--start-afk`. Both changes are saved like other settings. If No AFK is already running, the new copy closes silently. The flag doesn't add No AFK to the launcher; the switch in the app does that, see [Integrations](Integrations).
+Bloxstrap, Fishstrap and Voidstrap start No AFK with this flag, without a value, when the integration is on. In this mode No AFK starts in the tray with no splash screen and starts Anti-AFK at once; your settings, such as Auto-start and tray notifications, stay as they are. If No AFK is already running, the new copy closes silently. With `on` or `off`, the flag instead adds or removes No AFK in the launcher, exactly like the switch in the app (see [Integrations](Integrations)), and No AFK starts as usual.
 
 ## Ready-made examples
 
@@ -196,7 +196,13 @@ NoAFK.exe --start-afk --utils-test-action
 Screen saver on a farm PC:
 
 ```bat
-NoAFK.exe --ram-clean-now --screen-saver
+NoAFK.exe --tray --screen-saver
+```
+
+Add No AFK to Bloxstrap, Fishstrap or Voidstrap:
+
+```bat
+NoAFK.exe --bloxstrap-integration on
 ```
 
 Show every flag:

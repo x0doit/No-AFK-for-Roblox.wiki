@@ -72,7 +72,7 @@ Switches are `REG_DWORD`: 1 means on, 0 means off. "Default" is the value on a f
 
 | Value | Type | Default | Meaning |
 |---|---|---|---|
-| `SelectedTime` | REG_DWORD | 540 | **Interval** between actions, seconds. Read as 1–86400; the interface allows up to 1200. |
+| `SelectedTime` | REG_DWORD | 540 | **Interval** between actions, seconds. Read as 1–86400; the interface and `--set-interval` allow up to 1200. |
 | `SelectedAction` | REG_DWORD | 1 | **Action**: 0 **Space (Jump)**, 1 **W/S**, 2 **Zoom (I/O)**, 3 **Random\***, 4 **Macros Only**. |
 | `UserSafeMode` | REG_DWORD | 2 | **User-Safe Mode**: 0 Off, 1 Legacy, 2 Beta. |
 | `ActionPreset` | REG_DWORD | 0 | **Action Preset**: 0 **Default**, 1 **Safe**, 2 **Custom**. Other values become 0. |
@@ -125,8 +125,8 @@ A preset string looks like `name|n1,n2,…,n23|AFK macros|reconnect macros|inter
 | `GridFixedWinH` | REG_DWORD | 600 | Window height for modes 1 and 5, px (100–4000 in the interface). |
 | `GridFixedCols` | REG_DWORD | 2 | Columns for mode 2 (1–20 in the interface). |
 | `GridFixedRows` | REG_DWORD | 2 | Rows for mode 3 (1–20 in the interface). |
-| `GridSpacingBetween` | REG_DWORD | 7 | **Spacing between** windows, px (0–200 in the interface). Becomes 0 after a reset or if the value is missing. |
-| `GridSpacingBorders` | REG_DWORD | 8 | **Spacing from borders**, px (0–200 in the interface). Becomes 0 after a reset or if the value is missing. |
+| `GridSpacingBetween` | REG_DWORD | 7 | **Spacing between** windows, px (0–200 in the interface). |
+| `GridSpacingBorders` | REG_DWORD | 8 | **Spacing from borders**, px (0–200 in the interface). |
 | `GridForceSmall` | REG_DWORD | 0 | **Force small window**: let the grid make windows smaller than usual. |
 | `GridAllMonitors` | REG_DWORD | 0 | **Use all monitors** for the grid. |
 | `GridKeepAspectRatio` | REG_DWORD | 1 | **Keep 4:3 aspect ratio**. |
@@ -181,7 +181,7 @@ A preset string looks like `name|n1,n2,…,n23|AFK macros|reconnect macros|inter
 | `DisableNotifications` | REG_DWORD | 0 | **Disable Tray Notifications**. |
 | `KeepWindowOnTop` | REG_DWORD | 0 | **Keep Window On Top**. |
 | `DisableWindowCorners` | REG_DWORD | 0 | **Disable Rounded Corners**. |
-| `SsAlwaysShowText` | REG_DWORD | 0 | Screen saver: **Always show Exit**. |
+| `SsAlwaysShowText` | REG_DWORD | 0 | Screen saver: **Always show text** (the bouncing text doesn't fade). |
 
 ### Discord webhook
 
@@ -212,7 +212,7 @@ A preset string looks like `name|n1,n2,…,n23|AFK macros|reconnect macros|inter
 | Value | Type | Default | Meaning |
 |---|---|---|---|
 | `AutoUpdate` | REG_DWORD | 1 | **Update/Announcement Checker** on start-up. |
-| `BloxstrapIntegration` | REG_DWORD | 0 | State of the **Fish/Void/Bloxstrap Integration** switch. Only the switch itself edits the launcher's settings. |
+| `BloxstrapIntegration` | REG_DWORD | 0 | State of the **Fish/Void/Bloxstrap Integration** switch. Only the switch and `--bloxstrap-integration on` / `off` edit the launcher's settings. |
 | `UseCustomProcessSearch` | REG_DWORD | 0 | **Custom Process Search**. |
 | `CustomProcessNames` | REG_SZ | empty | Process names or parts of window titles, separated by `;`. |
 | `ExcludeBuiltinNames` | REG_DWORD | 0 | **Exclude Built-in Names**: stop targeting `RobloxPlayerBeta.exe`. |

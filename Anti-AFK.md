@@ -65,12 +65,12 @@ Click the gear next to **Action**, or open **Advanced** → **Action Delays & Re
 **Reset in all (Esc+R+Enter)** on the **Auto+Utils** page (tray: **Auto Reset (Esc+R+Enter)**) adds Roblox's reset shortcut after the action: <kbd>Esc</kbd>, <kbd>R</kbd>, <kbd>Enter</kbd>. Your character respawns every cycle, so use it only where that does no harm. It's off by default.
 
 - The keys go out only while that Roblox window is in front, never into another program.
-- **Reset now** next to the switch, or tray **Utils** → **Reset All Roblox**, resets every window at once, but only while Anti-AFK is running.
+- **Reset now** next to the switch, or tray **Utils** → **Reset All Roblox**, resets every window at once, whether Anti-AFK is running or not.
 - The **Instance Manager** (see [Multi-Instance](Multi-Instance)) can turn it on or off for one window.
 
 ## Test action
 
-The play button next to **Interval**, tray **Test Anti-AFK move**, or **Utils** → **Test Anti-AFK Action** sends the current action 3 times to every Roblox window No AFK can bring forward, then returns focus to you. Anti-AFK must be running; otherwise you get a reminder to start it.
+The play button next to **Interval**, tray **Test Anti-AFK move**, or **Utils** → **Test Anti-AFK Action** sends the current action 3 times to every Roblox window No AFK can bring forward, then returns focus to you. Windows are brought forward with the same forced switch as in the cycle (see the focus fix below). Anti-AFK must be running; otherwise you get a reminder to start it.
 
 ## When Roblox closes
 

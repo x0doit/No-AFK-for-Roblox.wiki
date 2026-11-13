@@ -45,7 +45,7 @@ These launchers can start extra programs together with Roblox. The integration u
 
 ### Turning it on
 
-Make sure the launcher is installed and is the program Windows uses to open Roblox. Then turn on **Fish/Void/Bloxstrap Integration** on the **Misc** tab (tray: **Settings** → **Fish/Void/Bloxstrap Integration**). The option isn't available in **Simple Mode**.
+Make sure the launcher is installed and is the program Windows uses to open Roblox. Then turn on **Fish/Void/Bloxstrap Integration** on the **Misc** tab (tray: **Settings** → **Fish/Void/Bloxstrap Integration**). The option isn't available in **Simple Mode**. On the command line, `--bloxstrap-integration on` or `off` does the same as the switch.
 
 No AFK then:
 
@@ -59,7 +59,7 @@ The entry starts `NoAFK.exe` with `--bloxstrap-integration` before Roblox starts
 
 - If No AFK isn't running, the launcher starts it in the tray, without the splash screen, and Anti-AFK is switched on right away.
 - If No AFK is already running, the launcher's copy closes quietly and your running copy carries on unchanged.
-- In this mode No AFK also turns on **Disable Tray Notifications** and switches **Auto-start Anti-AFK** off. These are ordinary settings, so they stay that way once No AFK saves its settings.
+- Your other settings stay as they are, including tray notifications and **Auto-start Anti-AFK**.
 
 ### If the switch turns itself off
 
@@ -67,7 +67,7 @@ The integration couldn't be set up, so the switch goes back to off. The reason i
 
 | Message | What it means |
 |---|---|
-| **Could not find launcher installation path in registry.** | No program is registered for `roblox-player` links, or its folder has no `Settings.json` or `AppSettings.json`. This happens, for example, when Roblox itself rather than a launcher opens the game. |
+| **Could not find a Fishstrap, Voidstrap or Bloxstrap settings file. Make sure the launcher is installed and opens Roblox.** | No program is registered for `roblox-player` links, or its folder has no `Settings.json` or `AppSettings.json`. This happens, for example, when Roblox itself rather than a launcher opens the game. |
 | **Could not find/open the launcher settings file.** | The settings file exists but couldn't be opened, for example because it's locked. |
 | **Could not find 'CustomIntegrations' array in the launcher settings file.** | The settings file has no `"CustomIntegrations": [` list. |
 | **Could not find 'CustomIntegrations' array bounds in the launcher settings file.** | The list starts but its end couldn't be found, so the file may be damaged. |
@@ -81,8 +81,8 @@ The entry stores the full path to `NoAFK.exe`. If you move the program, or used 
 ## Common problems
 
 - **Custom Process Search finds nothing.** Check the file name as Windows shows it in Task Manager on the Details tab, make sure the window has a title, and check whether **Exclude Built-in Names** is on.
-- **Anti-AFK is off after the launcher opened Roblox.** No AFK starts before Roblox does. If it finds no Roblox window at that moment, it switches Anti-AFK off again. Once the game is open, start it from the tray or with the hotkey (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F1</kbd> by default).
-- **Tray notifications stopped appearing.** The launcher mode turned on **Disable Tray Notifications**. Turn it off again on the **Advanced** tab under **User Interface**.
+- **Anti-AFK is off after the launcher opened Roblox.** No AFK starts before Roblox does and waits up to two minutes for the game window. If Roblox takes longer, it switches Anti-AFK off and shows a tray notification. With **Auto-start Anti-AFK** on, it starts again by itself as soon as the game window appears. Otherwise start it from the tray or with the hotkey (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F1</kbd> by default) once the game is open.
+- **Tray notifications don't appear.** Check that **Disable Tray Notifications** is off on the **Advanced** tab under **User Interface**. Older versions turned it on whenever the launcher started No AFK.
 - **Roblox starts but No AFK doesn't.** Check that the switch is on, then turn it off and on again to rewrite the launcher entry.
 
 More help: [Troubleshooting](Troubleshooting) or the Discord server https://discord.gg/ayame.

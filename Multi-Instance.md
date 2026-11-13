@@ -58,7 +58,7 @@ Each switch overrides the main setting for the selected windows only:
 | **Auto Reset** | Esc+R+Enter respawn every cycle, see [Anti-AFK](Anti-AFK). |
 | **Mute** | Mutes or unmutes this client. |
 | **Opacity** | 70% transparency for this window. |
-| **Auto Hide** | Hides or shows this window; takes effect at once while Anti-AFK runs. |
+| **Auto Hide** | On: the window is hidden while Anti-AFK runs and shown again when it stops. Off: it stays visible. A change during a run applies at once. |
 | **FPS Cap** | Off: this client isn't capped while the [FPS Capper](Performance) runs. |
 | **Reconnect** | [Auto-Reconnect](Auto-Reconnect) for this window. |
 | **Custom afk action macro** | The selected macros run in this window every anti-AFK cycle. |
@@ -81,7 +81,7 @@ The preset list at the top of the right panel applies a ready-made set of switch
 | **Custom** | Set automatically once you change a switch by hand. |
 | Your own presets | Made with **Create New Preset...** |
 
-**Create New Preset...** (in the list, or the **+** button next to it) saves the selected window's current switches under a name. You can keep up to 32 presets, counting the built-in ones. Presets are stored with your settings (registry values `InstancePresetCount`, `InstancePreset0`, `InstancePreset1` and so on) and travel with a settings export ([Settings](Settings)). There's no button to delete a single preset yet; **Reset All Settings** brings back the built-in list, but it also resets everything else.
+**Create New Preset...** (in the list, or the **+** button next to it) saves the selected window's current switches under a name. You can keep up to 32 presets, counting the built-in ones. Presets are stored with your settings (registry values `InstancePresetCount`, `InstancePreset0`, `InstancePreset1` and so on) and travel with a settings export ([Settings](Settings)). To delete one of your own presets, open the preset list, point to **Delete Preset**, pick the preset and confirm. Windows that used it keep their switches, and their preset becomes **Custom**. The built-in presets can't be deleted.
 
 ## Tips
 

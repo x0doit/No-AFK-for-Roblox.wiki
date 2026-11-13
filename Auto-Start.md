@@ -47,5 +47,5 @@ This is made for several clients at once: you play in one window while the rest 
 ## Common problems
 
 - Nothing starts after you pressed **Stop**: that's the Stop memory. Press **Start**, or open a new Roblox client.
-- Auto-start turned itself off: launching No AFK with `--start-afk` switches **Auto-start Anti-AFK** off, and so does a launch through **Fish/Void/Bloxstrap Integration**. Turn it back on if you want both.
+- Auto-start is off although you turned it on: older versions switched **Auto-start Anti-AFK** off after a start with `--start-afk` or through **Fish/Void/Bloxstrap Integration**. Turn it on again; this version leaves it alone.
 - No reminder at 18 minutes: check that tray notifications are on (see [Tray and Hotkeys](Tray-and-Hotkeys)).

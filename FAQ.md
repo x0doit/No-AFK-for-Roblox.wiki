@@ -50,7 +50,7 @@ Not with **User-Safe Mode** (**Beta** by default). Before each action it waits u
 
 ### Can I minimize Roblox or lock the PC?
 
-Minimize, yes. Lock with <kbd>Win</kbd>+<kbd>L</kbd>, no: on a locked PC simulated key presses don't reach Roblox. To hide the screen, use the built-in **Screen Saver** (**Misc**) instead, and make sure the PC doesn't go to sleep; [Tips](Tips) explains how.
+Minimize, yes. Lock with <kbd>Win</kbd>+<kbd>L</kbd>, no: on a locked PC simulated key presses don't reach Roblox. To hide the screen, use the built-in **Screen Saver** (**Misc**) instead, and switch on **Do not sleep** (**Misc**) so the PC stays awake while anti-AFK runs.
 
 ## Setup
 

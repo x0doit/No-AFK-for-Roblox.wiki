@@ -77,5 +77,5 @@ If [Discord webhooks](Discord-Webhooks) are set up and **Notify RAM Cleaner** is
 
 - For clients that only need to stay online, start with a low preset such as 5 FPS and raise it if a client starts acting up.
 - If you play in one window while the others farm, turn on **Unlock FPS on Focus** or exclude your window in the Instance Manager.
-- If the capper switch won't turn on (for example, right after **Reset All Settings**), pick a value in **FPS Limit Preset** while in Legacy mode: choosing a preset turns the capper on.
+- The switch remembers your last FPS value: turn it off and on again, and that value comes back (15 FPS on a fresh install or after **Reset All Settings**).
 - Command-line flags for both tools are listed on [Launch Arguments](Launch-Arguments).

@@ -60,7 +60,7 @@ A message usually stays for about 1.8 s; some stay until the step is done, such 
 
 ## Screen Saver
 
-**Misc → Screen Saver** (**start** / **stop**) covers every monitor with a black screen and a bouncing, colour-changing "No AFK • Screen Saver" text, and hides the mouse cursor. Anti-AFK keeps running underneath. Move the mouse or press a key to see the hint; close the saver with <kbd>Esc</kbd>, <kbd>Win</kbd> or the × in the top-right corner. After a few seconds without input, the hint and the bouncing text fade out; the pin button next to the row (**Always show bouncing text in screen saver**) keeps the text on screen. Legacy tray menu: **Settings → Screen Saver** (**Start Screen Saver**, **Always show Exit**). The saver doesn't keep the PC awake; use **Do not sleep** for that ([Window Management](Window-Management)).
+**Misc → Screen Saver** (**start** / **stop**) covers every monitor with a black screen and a bouncing, colour-changing "No AFK • Screen Saver" text, and hides the mouse cursor. Anti-AFK keeps running underneath, and its action keys still reach Roblox. Clicks don't pass through the saver, though, so Auto-Reconnect and macros that click can't work while it's shown. Move the mouse or click to see the hint; close the saver with <kbd>Esc</kbd>, <kbd>Win</kbd> or the × in the top-right corner. After a few seconds without input, the hint and the bouncing text fade out; the pin button next to the row (**Always show bouncing text in screen saver**) keeps the text on screen. Legacy tray menu: **Settings → Screen Saver** (**Start Screen Saver**, **Always show text**). The saver doesn't keep the PC awake; use **Do not sleep** for that ([Window Management](Window-Management)).
 
 ## Appearance
 

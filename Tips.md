@@ -17,8 +17,8 @@ Practical habits and settings that keep No AFK reliable day to day. Short on tim
 
 1. Start anti-AFK, press the ▶ button next to **Interval** (**Test Anti-AFK action on Roblox windows**) and watch your character. If it doesn't react in this game, pick another **Action**. The test works only while anti-AFK is running.
 2. Open **Timings** on the **General** page: **Next action in** counts down to the next action.
-3. Make sure the PC won't go to sleep: set sleep to **Never** in the Windows power settings, or switch on **Do not sleep** (**Misc**). That option keeps the PC and the screen awake from the moment you switch it on until No AFK closes. After restarting No AFK, switch it off and on again.
-4. Don't lock Windows with <kbd>Win</kbd>+<kbd>L</kbd>: on a locked PC simulated key presses don't reach Roblox. To hide the screen, use **Screen Saver** on the **Misc** page instead. It lets clicks and every key except <kbd>Esc</kbd> and <kbd>Win</kbd> through, so the anti-AFK actions still reach Roblox.
+3. If the PC might go to sleep, switch on **Do not sleep** (**Misc**). While anti-AFK runs, it keeps the PC and the screen awake; when anti-AFK stops, Windows can sleep again as usual.
+4. Don't lock Windows with <kbd>Win</kbd>+<kbd>L</kbd>: on a locked PC simulated key presses don't reach Roblox. To hide the screen, use **Screen Saver** on the **Misc** page instead. It lets every key except <kbd>Esc</kbd> and <kbd>Win</kbd> through, so the anti-AFK key presses still reach Roblox. Clicks don't pass through it, though, so Auto-Reconnect and macros that click can't work while it's shown.
 5. Want to hear about problems while you're away? Set up a [Discord webhook](Discord-Webhooks).
 
 ## Let it run itself

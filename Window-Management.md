@@ -10,7 +10,7 @@ On **Auto+Utils**, the switch in each row is a saved setting that applies while 
 
 | Control | What it does |
 |---|---|
-| **Hide/Show Roblox** switch | Hides all Roblox windows when Anti-AFK starts and shows them again when it stops. Hidden windows disappear from the screen and the taskbar but keep running. Off by default. |
+| **Hide/Show Roblox** switch | Hides all Roblox windows when Anti-AFK starts and shows them again when it stops. Hidden windows disappear from the screen and the taskbar but keep running. The **Auto Hide** switch in the [Instance Manager](Multi-Instance) changes this for single windows. Off by default. |
 | **Show all Roblox** / **Hide all Roblox** buttons | Show or hide all windows right now. |
 | Tray | **Show Roblox** / **Hide Roblox** in the main menu. In the Legacy menu: **Utils → Show All Roblox / Hide All Roblox** and **Settings → Auto-Hide Roblox**. |
 
@@ -53,7 +53,7 @@ Legacy menu: **Settings → Restore Window Method • …**.
 
 ## Do not sleep
 
-**Misc → Do not sleep** (Legacy menu: **Settings → Do Not Sleep**) stops Windows from putting the PC to sleep or turning off the display on its idle timer. It isn't tied to Anti-AFK: it works from the moment you turn it on until you turn it off or exit No AFK. Off by default. If the PC still falls asleep after you restarted No AFK, switch the option off and on again.
+**Misc → Do not sleep** (Legacy menu: **Settings → Do Not Sleep**) stops Windows from putting the PC to sleep or turning off the display on its idle timer while Anti-AFK runs. This works however Anti-AFK starts (button, hotkey, auto-start or `--start-afk`), and the PC may sleep again when Anti-AFK stops, when you switch the option off or when you exit No AFK. The option itself stays on for the next session. Off by default.
 
 ## Close All Roblox
 

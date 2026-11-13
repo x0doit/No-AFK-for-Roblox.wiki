@@ -32,14 +32,14 @@ You get **No AFK • Error** with **Roblox window not found!**, and the Start bu
 5. **Macros Only** without an enabled AFK macro does nothing. No AFK warns you about this when you press **Start**.
 6. Check that the window isn't excluded: **Skip active** skips a window you pressed keys in during the last 3 seconds, and the **Instance Manager** can turn anti-AFK off for single windows.
 7. A hidden Roblox window is skipped, and the Status Bar says **Anti-AFK skipped: Roblox window is hidden**. Show the window again, for example with tray → **Show Roblox**.
-8. Make sure the PC didn't sleep: switch on **Do not sleep** (**Misc**) or set sleep to **Never** in Windows. After restarting No AFK, switch **Do not sleep** off and on again so it takes effect. And don't lock the PC with <kbd>Win</kbd>+<kbd>L</kbd>.
+8. Make sure the PC didn't go to sleep: switch on **Do not sleep** (**Misc**), which keeps it awake while anti-AFK runs. And don't lock the PC with <kbd>Win</kbd>+<kbd>L</kbd>.
 9. If Roblox runs as administrator, run No AFK as administrator too.
 
 ## Focus problems
 
 - **Couldn't switch to Roblox • retrying in 15 sec** in the Status Bar: Windows refused to bring Roblox to the front, usually because you used the PC in the last few minutes. No AFK forces the switch (tapping <kbd>Alt</kbd> if needed) and retries only the windows it missed: every 15 seconds for 8 attempts, then every 60 seconds.
 - Tray warning **No AFK • Can't reach Roblox**: a Roblox window has gone 18 minutes without input and the switch still fails. Click the Roblox window yourself.
-- You only get that warning while tray notifications are on: **Disable Tray Notifications** (**Advanced** → **User Interface**) must be off. The `--no-notifications` flag turns it on, and so does a start through the Fishstrap / Voidstrap / Bloxstrap integration.
+- You only get that warning while tray notifications are on: **Disable Tray Notifications** (**Advanced** → **User Interface**) must be off. The `--no-notifications` flag turns it on; older versions also turned it on when Fishstrap, Voidstrap or Bloxstrap started No AFK.
 - After an action you aren't returned to your window: change **Restore Window** (**Misc**). **SetForeground** is the default; with several Roblox windows try **Smart Alt+Tab**; **Off** leaves Roblox in front.
 - The action takes a while to come: with User-Safe on, No AFK waits for 3 seconds without input (**Waiting 3s inactivity • force in …s**). It acts anyway after 60 seconds, sooner when the kick is close.
 
